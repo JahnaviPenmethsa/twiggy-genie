@@ -3,7 +3,10 @@ from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
 from mcp.server.fastmcp import FastMCP, Context
 from mcp.server.transport_security import TransportSecuritySettings
-from app import core
+import json
+from fastapi import Header
+from fastapi.responses import FileResponse, StreamingResponse
+from app import core, agent
 
 class Dish(BaseModel):
     dish_id: str; name: str; restaurant_id: str; restaurant: str; price: int
@@ -96,5 +99,25 @@ def login(b: Login): return token_or_400(core.login, b.email, b.password)
 @api.post("/api/eval/token")
 def eval_token(p: Profile):
     return token_or_400(core.create_user, f"eval-{secrets.token_hex(8)}@test", secrets.token_hex(16), p.model_dump())
+
+class Message(BaseModel):
+    message: str
+
+@api.post("/api/chat")
+async def chat(m: Message, authorization: str = Header("")):
+    token = authorization.removeprefix("Bearer ")
+    try: core.auth(token)
+    except ValueError as e: raise HTTPException(401, str(e))
+    async def stream():
+        try:
+            async for event in agent.chat(token, m.message):
+                yield json.dumps(event) + "\n"
+        except Exception as e:
+            print("chat error:", repr(e))
+            yield json.dumps({"type": "reply", "text": "Something went wrong. Please try again."}) + "\n"
+    return StreamingResponse(stream(), media_type="application/x-ndjson")
+
+@api.get("/")
+def home(): return FileResponse("app/static/index.html")
 
 api.mount("/", mcp_app)

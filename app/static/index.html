@@ -1,0 +1,28 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Twiggy Genie</title>
+<style>body{font-family:system-ui;max-width:900px;margin:auto;padding:16px}main{display:flex;gap:16px;flex-wrap:wrap}
+section{flex:2;min-width:280px}aside{flex:1;min-width:220px;border:1px solid #ddd;border-radius:8px;padding:12px}
+#log div{margin:8px 0;white-space:pre-wrap}.me{text-align:right;color:#c2410c}.tool{font:12px monospace;color:#777}input,select,button{padding:8px;margin:3px}</style>
+<h2>Twiggy Genie</h2>
+<div id="auth"><input id="email" placeholder="email"><input id="password" type="password" placeholder="password"><button onclick="auth('login')">Log in</button>
+<p>New here? Fill these too:<br><select id="diet"><option>veg</option><option>jain</option><option>eggetarian</option><option>nonveg</option></select>
+<select id="city"><option>Bengaluru</option><option>Mumbai</option><option>Delhi</option><option>Hyderabad</option><option>Chennai</option><option>Pune</option></select>
+<input id="allergens" placeholder="allergens, comma separated"><input id="budget" type="number" value="500"><input id="address" placeholder="address"><button onclick="auth('signup')">Sign up</button></p></div>
+<main id="app" hidden><section><div id="log"></div><input id="msg" placeholder="What would you like?" style="width:70%"><button onclick="send()">Send</button>
+<button id="yes" hidden onclick="send('yes')">Confirm order</button></section><aside><b>Cart</b><div id="cart">Empty</div></aside></main>
+<script>
+const $=id=>document.getElementById(id);let token;
+function add(text,cls){const d=document.createElement('div');d.textContent=text;d.className=cls||'';$('log').append(d)}
+async function auth(kind){const b={email:$('email').value,password:$('password').value};
+if(kind==='signup')b.profile={diet:$('diet').value,city:$('city').value,budget:+$('budget').value,address:$('address').value,allergens:$('allergens').value.split(',').map(a=>a.trim()).filter(Boolean)};
+const r=await fetch('/api/'+kind,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)});const j=await r.json();
+if(!r.ok)return alert(j.detail);token=j.token;$('auth').hidden=true;$('app').hidden=false}
+async function send(t){const message=t||$('msg').value.trim();if(!message)return;$('msg').value='';$('yes').hidden=true;add(message,'me');
+const r=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+token},body:JSON.stringify({message})});
+const reader=r.body.pipeThrough(new TextDecoderStream()).getReader();let buf='';
+for(;;){const{value,done}=await reader.read();if(done)break;buf+=value;const lines=buf.split('\n');buf=lines.pop();
+for(const l of lines.filter(Boolean)){const e=JSON.parse(l);
+if(e.type==='tool')add('→ '+e.name+' '+JSON.stringify(e.args),'tool');
+if(e.type==='reply'){add(e.text);$('yes').hidden=!e.confirm}
+if(e.type==='cart'&&e.cart.items)$('cart').textContent=e.cart.items.length?e.cart.items.map(i=>i.qty+' × '+i.name+' ₹'+i.price*i.qty).join(', ')+' | Total ₹'+e.cart.total:'Empty'}}}
+$('msg').onkeydown=e=>{if(e.key==='Enter')send()}
+</script>
