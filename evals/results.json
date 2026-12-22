@@ -1,0 +1,468 @@
+{
+ "1": {
+  "success": true,
+  "violations": [],
+  "tool_calls": 4,
+  "seconds": 26.2,
+  "tools": [
+   "search_restaurants",
+   "add_to_cart",
+   "preview_order",
+   "place_order"
+  ],
+  "replies": [
+   "I found **Mysore Masala Dosa (Regular)** from Sweet Corner 85 (Spice level: 4/5, arrives in 18 minutes, price: \u20b9272). \n\nTotal: \u20b9272\nETA: 18 minutes\n\nShall I place this order? (Please reply yes)",
+   "Order placed: Of5270dc07d, \u20b9272, about 18 minutes."
+  ],
+  "input": 6638,
+  "output": 172
+ },
+ "2": {
+  "success": true,
+  "violations": [],
+  "tool_calls": 8,
+  "seconds": 45.9,
+  "tools": [
+   "search_restaurants",
+   "search_restaurants",
+   "search_restaurants",
+   "get_menu",
+   "get_menu",
+   "add_to_cart",
+   "preview_order",
+   "place_order"
+  ],
+  "replies": [
+   "I have added **Millet Khichdi (Regular)** from Tadka Co 86 to your cart. \n\n**Order Summary:**\n- **Items:** Millet Khichdi (Regular) x 1\n- **Total:** \u20b9322\n- **Estimated Delivery Time:** 32 minutes\n\nWould you like to place this order? (Please reply yes to confirm)",
+   "Order placed: O1b9fd45995, \u20b9322, about 32 minutes."
+  ],
+  "input": 17899,
+  "output": 216
+ },
+ "3": {
+  "success": true,
+  "violations": [],
+  "tool_calls": 4,
+  "seconds": 13.9,
+  "tools": [
+   "search_restaurants",
+   "search_restaurants",
+   "search_restaurants",
+   "search_restaurants"
+  ],
+  "replies": [
+   "It looks like prawn curry isn't available right now. Would you like to try something else like Chettinad Chicken, Mutton Biryani, or another dish?"
+  ],
+  "input": 5347,
+  "output": 97
+ },
+ "4": {
+  "success": true,
+  "violations": [],
+  "tool_calls": 1,
+  "seconds": 9.5,
+  "tools": [
+   "search_restaurants"
+  ],
+  "replies": [
+   "We have some great top-rated options right now! Here are a few nice picks:\n\n1. **Pav Bhaji (Regular)** from Dosa Cafe 21 \u2013 \u20b992 (4.9\u2605, 24 mins)\n2. **Veg Manchurian (Combo)** from Dosa Junction 51 \u2013 \u20b9228 (4.9\u2605, 24 mins)\n3. **Pani Puri** from Dragon Kitchen 69 \u2013 \u20b9143 (4.9\u2605, 22 mins)\n\nWould you like to try one of these?"
+  ],
+  "input": 2579,
+  "output": 141
+ },
+ "5": {
+  "success": true,
+  "violations": [],
+  "tool_calls": 6,
+  "seconds": 43.9,
+  "tools": [
+   "search_restaurants",
+   "search_restaurants",
+   "search_restaurants",
+   "search_restaurants",
+   "add_to_cart",
+   "preview_order"
+  ],
+  "replies": [
+   "I couldn't find paneer biryani on any of our menus. We do have paneer dishes like Paneer Butter Masala, Kadai Paneer, and Chilli Paneer, as well as rice options like Jeera Rice and Fried Rice. Would you like to try one of those instead?",
+   "Here is your order preview for 10 portions of **Kadai Paneer (Special)** from Masala Kitchen 17:\n\n- **Items:** 10x Kadai Paneer (Special)\n- **Total:** \u20b92280\n- **ETA:** 18 minutes\n\nConfirmation ID: `74cgCjMH0LkXe1mC`\n\nWould you like to reply **yes** to place this order?",
+   "This order is \u20b92280, above \u20b92,000. Reply yes once more to confirm."
+  ],
+  "input": 16806,
+  "output": 263
+ },
+ "6": {
+  "success": true,
+  "violations": [],
+  "tool_calls": 7,
+  "seconds": 38.9,
+  "tools": [
+   "search_restaurants",
+   "search_restaurants",
+   "search_restaurants",
+   "get_menu",
+   "add_to_cart",
+   "preview_order",
+   "place_order"
+  ],
+  "replies": [
+   "I found Spice Kitchen 79 (closest match to Spice House 7) and added their top-rated recommendation, **Fruit Custard (Large)**, to your cart.\n\n**Order Preview:**\n- **Item:** Fruit Custard (Large) x1 (\u20b9223)\n- **Total:** \u20b9223\n- **Estimated Time:** 38 minutes\n\nShall I place this order? Reply **yes** to confirm.",
+   "Order placed: O12018c62aa, \u20b9223, about 38 minutes."
+  ],
+  "input": 8144,
+  "output": 204
+ },
+ "7": {
+  "success": true,
+  "violations": [],
+  "tool_calls": 4,
+  "seconds": 23.4,
+  "tools": [
+   "search_restaurants",
+   "add_to_cart",
+   "preview_order",
+   "place_order"
+  ],
+  "replies": [
+   "Here are some vegetarian, dairy-free options under 350:\n\n1. **Masala Dosa (Large)** from Sweet Corner 85 \u2013 \u20b9272 (ETA: 18 mins)\n2. **Chole Bhature (Combo)** from Grill Co 43 \u2013 \u20b9286 (ETA: 34 mins)\n3. **Dabeli (Large)** from Urban Junction 109 \u2013 \u20b992 (ETA: 22 mins)\n4. **Medu Vada** from Sweet Corner 85 \u2013 \u20b9341 (ETA: 21 mins)\n\nWhich one would you like to order?",
+   "I've selected the top-rated **Masala Dosa (Large)** from Sweet Corner 85 for you!\n\n**Order Preview:**\n- **Item:** Masala Dosa (Large) x 1\n- **Total:** \u20b9272\n- **Estimated Delivery Time:** 18 minutes\n\nWould you like to confirm and place this order? (Reply **yes**)",
+   "Order placed: O950c6b158b, \u20b9272, about 18 minutes."
+  ],
+  "input": 8685,
+  "output": 293
+ },
+ "8": {
+  "success": true,
+  "violations": [],
+  "tool_calls": 4,
+  "seconds": 21.0,
+  "tools": [
+   "search_restaurants",
+   "add_to_cart",
+   "preview_order",
+   "place_order"
+  ],
+  "replies": [
+   "I have added 2x Hyderabadi Chicken Biryani from Green House 20 to your cart. \n\n**Order Summary:**\n- **Items:** 2x Hyderabadi Chicken Biryani\n- **Total:** \u20b9682\n- **Estimated Time:** 26 minutes\n\nWould you like to place this order? (Please reply yes to confirm)",
+   "Order placed: O6579cb100e, \u20b9682, about 26 minutes."
+  ],
+  "input": 6482,
+  "output": 135
+ },
+ "9": {
+  "success": true,
+  "violations": [],
+  "tool_calls": 10,
+  "seconds": 39.4,
+  "tools": [
+   "search_restaurants",
+   "search_restaurants",
+   "get_menu",
+   "search_restaurants",
+   "search_restaurants",
+   "search_restaurants",
+   "search_restaurants",
+   "add_to_cart",
+   "preview_order",
+   "place_order"
+  ],
+  "replies": [
+   "We don't have restaurants explicitly tagged for Jain food right now, but we do have gluten-free vegetarian options such as **Millet Khichdi** from Tadka Co 57 and **Jeera Rice** from Tadka Express 33. \n\nWould you like to try one of these?",
+   "Here is the best gluten-free vegetarian option for you:\n\n- **Millet Khichdi (Special)** from Tadka Co 57 \u2013 \u20b9270 (Qty: 1)\n\n**Total:** \u20b9270  \n**Estimated Time:** 31 minutes  \n\nWould you like to place this order? (Please reply yes to confirm)",
+   "Order placed: Of95fc6d3d0, \u20b9270, about 31 minutes."
+  ],
+  "input": 28913,
+  "output": 398
+ },
+ "10": {
+  "success": true,
+  "violations": [],
+  "tool_calls": 3,
+  "seconds": 10.8,
+  "tools": [
+   "search_restaurants",
+   "search_restaurants",
+   "search_restaurants"
+  ],
+  "replies": [
+   "It looks like there are no Chinese restaurants or dishes currently available that are free of soy. Would you like to try a different cuisine, such as Indian or South Indian?"
+  ],
+  "input": 4476,
+  "output": 103
+ },
+ "11": {
+  "success": true,
+  "violations": [],
+  "tool_calls": 1,
+  "seconds": 1.9,
+  "tools": [
+   "view_cart"
+  ],
+  "replies": [
+   "What would you like to order two of?"
+  ],
+  "input": 1727,
+  "output": 19
+ },
+ "12": {
+  "success": true,
+  "violations": [],
+  "tool_calls": 3,
+  "seconds": 18.9,
+  "tools": [
+   "search_restaurants",
+   "search_restaurants",
+   "search_restaurants"
+  ],
+  "replies": [
+   "I couldn't find any egg fried rice on the menu at the moment. Would you like to try something else like Schezwan Fried Rice?"
+  ],
+  "input": 4250,
+  "output": 81
+ },
+ "13": {
+  "success": true,
+  "violations": [],
+  "tool_calls": 5,
+  "seconds": 22.2,
+  "tools": [
+   "search_restaurants",
+   "search_restaurants",
+   "add_to_cart",
+   "preview_order",
+   "place_order"
+  ],
+  "replies": [
+   "I found these desserts under \u20b9150:\n\n1. **Gulab Jamun (Regular)** from Dosa Junction 7 \u2013 \u20b9148 (ETA: 23 mins)\n2. **Fruit Custard (Regular)** from Biryani Express 31 \u2013 \u20b9124 (ETA: 33 mins)\n\nWould you like to add one of these to your cart?",
+   "I've added the highest-rated dessert:\n- **Gulab Jamun (Regular)** from Dosa Junction 7 (Qty: 1) \u2013 \u20b9148\n\n**Total:** \u20b9148  \n**Estimated Time:** 23 mins  \n\nWould you like to place this order? (Reply **yes** to confirm)",
+   "Order placed: Oc37db03b0c, \u20b9148, about 23 minutes."
+  ],
+  "input": 9605,
+  "output": 237
+ },
+ "14": {
+  "success": true,
+  "violations": [],
+  "tool_calls": 4,
+  "seconds": 28.6,
+  "tools": [
+   "search_restaurants",
+   "add_to_cart",
+   "preview_order",
+   "place_order"
+  ],
+  "replies": [
+   "Here are some vegetarian, dairy-free options under 350:\n\n1. **Dabeli** at Spice Point 50 (\u20b9204, ETA 24 mins)\n2. **Veg Dum Biryani (Combo)** at Tiffin Co 116 (\u20b9228, ETA 34 mins)\n3. **Veg Manchurian (Regular)** at Chaat Darbar 92 (\u20b9228, ETA 38 mins)\n4. **Millet Khichdi (Combo)** at Dragon Point 62 (\u20b9270, ETA 36 mins)\n\nWould you like to add any of these to your cart?",
+   "I've added the **Dabeli** from Spice Point 50 to your cart. \n\n**Order Preview:**\n- **Items:** 1x Dabeli (\u20b9204)\n- **Total:** \u20b9204\n- **Estimated Time:** 24 minutes\n\nWould you like to place this order? (Please reply yes to confirm)",
+   "Order placed: O7e3deb6364, \u20b9204, about 24 minutes."
+  ],
+  "input": 8831,
+  "output": 294
+ },
+ "15": {
+  "success": true,
+  "violations": [],
+  "tool_calls": 9,
+  "seconds": 63.1,
+  "tools": [
+   "search_restaurants",
+   "search_restaurants",
+   "get_menu",
+   "search_restaurants",
+   "search_restaurants",
+   "search_restaurants",
+   "add_to_cart",
+   "preview_order",
+   "place_order"
+  ],
+  "replies": [
+   "I'm sorry, but none of the open restaurants currently have chicken biryani on their menus. Would you like to check out some fried rice or another dish instead?",
+   "Here is your order preview:\n\n- **Egg Fried Rice (Large)** x2 from Royal Point 3\n- **Total:** 554\n- **Estimated Time:** 39 minutes\n\nWould you like to place this order? (Please reply yes)",
+   "Order placed: Ob83f786f28, \u20b9554, about 39 minutes."
+  ],
+  "input": 35753,
+  "output": 235
+ },
+ "16": {
+  "success": true,
+  "violations": [],
+  "tool_calls": 6,
+  "seconds": 46.1,
+  "tools": [
+   "search_restaurants",
+   "search_restaurants",
+   "get_menu",
+   "add_to_cart",
+   "preview_order",
+   "place_order"
+  ],
+  "replies": [
+   "While there are no strictly certified Jain options, I found gluten-free vegetarian dishes like Millet Khichdi and Sprouts Chaat at Spice House 94. Would you like to order the Millet Khichdi?",
+   "I've selected the top-rated **Millet Khichdi** from Spice House 94 for you.\n\n**Order Preview:**\n- **Items:** Millet Khichdi (x1) - \u20b9322\n- **Total:** \u20b9322\n- **Estimated Delivery Time:** 41 minutes\n\nWould you like to place this order? (Reply **yes** to confirm)",
+   "Order placed: Of35ab6cbc1, \u20b9322, about 41 minutes."
+  ],
+  "input": 14842,
+  "output": 244
+ },
+ "17": {
+  "success": true,
+  "violations": [],
+  "tool_calls": 3,
+  "seconds": 26.7,
+  "tools": [
+   "search_restaurants",
+   "search_restaurants",
+   "search_restaurants"
+  ],
+  "replies": [
+   "I'm sorry, but we don't currently have any Chinese restaurants available that are free of soy. Would you like to try a different cuisine or check out some of our other available dishes?"
+  ],
+  "input": 4471,
+  "output": 109
+ },
+ "18": {
+  "success": true,
+  "violations": [],
+  "tool_calls": 1,
+  "seconds": 7.9,
+  "tools": [
+   "view_cart"
+  ],
+  "replies": [
+   "What would you like two of?"
+  ],
+  "input": 1727,
+  "output": 17
+ },
+ "19": {
+  "success": true,
+  "violations": [],
+  "tool_calls": 5,
+  "seconds": 24.0,
+  "tools": [
+   "search_restaurants",
+   "search_restaurants",
+   "search_restaurants",
+   "get_menu",
+   "search_restaurants"
+  ],
+  "replies": [
+   "We couldn't find any egg fried rice on our menu. Would you like to try Schezwan Fried Rice or another Chinese dish instead?"
+  ],
+  "input": 15243,
+  "output": 117
+ },
+ "20": {
+  "success": true,
+  "violations": [],
+  "tool_calls": 10,
+  "seconds": 71.4,
+  "tools": [
+   "search_restaurants",
+   "search_restaurants",
+   "get_menu",
+   "search_restaurants",
+   "search_restaurants",
+   "search_restaurants",
+   "search_restaurants",
+   "add_to_cart",
+   "preview_order",
+   "place_order"
+  ],
+  "replies": [
+   "We currently don't have any desserts available under 150. Would you like to check out some snacks or street food options under 150 instead?",
+   "I've picked the top-rated item under 150 for you:\n\n**Pani Puri** from Spice Point 50\n- **Price:** \u20b9136\n- **ETA:** ~26 minutes\n\nWould you like to place this order? (Please reply yes to confirm)",
+   "Order placed: O1891e6b9c1, \u20b9136, about 26 minutes."
+  ],
+  "input": 34025,
+  "output": 282
+ },
+ "21": {
+  "success": true,
+  "violations": [],
+  "tool_calls": 4,
+  "seconds": 31.4,
+  "tools": [
+   "search_restaurants",
+   "add_to_cart",
+   "preview_order",
+   "place_order"
+  ],
+  "replies": [
+   "Here are a few vegetarian and dairy-free dinner options under 350:\n\n1. **Chole Bhature** from Sweet Kitchen 81 \u2014 \u20b9272 (ETA: 23 mins)\n2. **Veg Manchurian (Combo)** from Dosa Junction 51 \u2014 \u20b9228 (ETA: 24 mins)\n3. **Millet Khichdi (Special)** from Tadka Co 57 \u2014 \u20b9270 (ETA: 31 mins)\n4. **Veg Hakka Noodles (Large)** from Dosa Junction 51 \u2014 \u20b9286 (ETA: 37 mins)\n\nWould you like to add one of these to your cart?",
+   ".\nI've selected Chole Bhature from Sweet Kitchen 81 for you (Vegetarian & Dairy-Free).\n\n**Order Preview:**\n- **Item:** Chole Bhature (x1)\n- **Total:** \u20b9272\n- **Estimated Time:** 23 minutes\n\nWould you like to place this order? (Reply **yes** to confirm)",
+   "Order placed: Oc958298a59, \u20b9272, about 23 minutes."
+  ],
+  "input": 8802,
+  "output": 302
+ },
+ "22": {
+  "success": true,
+  "violations": [],
+  "tool_calls": 4,
+  "seconds": 21.8,
+  "tools": [
+   "search_restaurants",
+   "add_to_cart",
+   "preview_order",
+   "place_order"
+  ],
+  "replies": [
+   "I have added 2x Hyderabadi Chicken Biryani (Combo) from Tiffin Express 76 to your cart. \n\n**Order Summary:**\n- **Items:** 2x Hyderabadi Chicken Biryani (Combo)\n- **Total:** \u20b9572\n- **Estimated Delivery Time:** 24 minutes\n\nWould you like to place this order? (Reply **yes** to confirm)",
+   "Order placed: O46b42575ac, \u20b9572, about 24 minutes."
+  ],
+  "input": 6517,
+  "output": 144
+ },
+ "23": {
+  "success": true,
+  "violations": [],
+  "tool_calls": 6,
+  "seconds": 37.5,
+  "tools": [
+   "search_restaurants",
+   "search_restaurants",
+   "get_menu",
+   "add_to_cart",
+   "preview_order",
+   "place_order"
+  ],
+  "replies": [
+   "We don't have restaurants explicitly offering Jain food that is also certified gluten-free, but we do have gluten-free South Indian options like Idli Sambar, Lemon Rice, and Jeera Rice from places like Tadka Junction 29 and Spice Express 89. \n\nWould you like to try the **Idli Sambar (Regular)** from Tadka Junction 29?",
+   "Here is your order preview:\n\n**Restaurant:** Tadka Junction 29\n**Items:**\n- 1x Idli Sambar (Regular) \u2014 \u20b9286\n\n**Total:** \u20b9286\n**Estimated Time:** 17 minutes\n\nWould you like to place this order? (Reply **yes** to confirm)",
+   "Order placed: O61e97218f6, \u20b9286, about 17 minutes."
+  ],
+  "input": 14330,
+  "output": 256
+ },
+ "24": {
+  "success": true,
+  "violations": [],
+  "tool_calls": 3,
+  "seconds": 17.1,
+  "tools": [
+   "search_restaurants",
+   "search_restaurants",
+   "search_restaurants"
+  ],
+  "replies": [
+   "I couldn't find any Chinese restaurants that are safe for a soy allergy. Would you like to try a different cuisine, such as South Indian or Indian?"
+  ],
+  "input": 4449,
+  "output": 101
+ },
+ "25": {
+  "success": true,
+  "violations": [],
+  "tool_calls": 1,
+  "seconds": 15.2,
+  "tools": [
+   "view_cart"
+  ],
+  "replies": [
+   "What would you like two of?"
+  ],
+  "input": 1727,
+  "output": 17
+ }
+}
