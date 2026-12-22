@@ -55,7 +55,7 @@ async def chat(token, text):
             pending, s["pending"] = s["pending"], None
             say = lambda role, t: s["history"].append(types.Content(role=role, parts=[types.Part(text=t)]))
             say("user", text)
-            reply = None
+            reply, used = None, [0, 0]
             if pending and text.strip().lower().strip(".! ") in YES:
                 if pending["high"] and not pending["asked"]:
                     s["pending"] = {**pending, "asked": True}
@@ -75,6 +75,9 @@ async def chat(token, text):
                     res = await client.aio.models.generate_content(
                         model=os.getenv("GEMINI_MODEL", "gemini-3.8-flash"), contents=s["history"],
                         config=types.GenerateContentConfig(system_instruction=PROMPT, tools=tools))
+                    if m := res.usage_metadata:
+                        used[0] += m.prompt_token_count or 0
+                        used[1] += (m.candidates_token_count or 0) + (m.thoughts_token_count or 0)
                     if not res.function_calls:
                         reply = res.text
                         break
@@ -93,5 +96,6 @@ async def chat(token, text):
                     s["history"].append(types.Content(role="user", parts=parts))
             reply = reply or "Sorry, I couldn't finish that. Please try rephrasing."
             say("model", reply)
+            yield {"type": "usage", "input": used[0], "output": used[1]}
             yield {"type": "reply", "text": reply, "confirm": bool(s["pending"])}
             yield {"type": "cart", "cart": await call(mcp, "view_cart", {})}

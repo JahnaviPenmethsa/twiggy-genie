@@ -4,7 +4,8 @@ from pydantic import BaseModel
 from mcp.server.fastmcp import FastMCP, Context
 from mcp.server.transport_security import TransportSecuritySettings
 import json
-from fastapi import Header
+from fastapi import Header, Depends
+from fastapi.responses import JSONResponse
 from fastapi.responses import FileResponse, StreamingResponse
 from app import core, agent
 
@@ -114,10 +115,57 @@ async def chat(m: Message, authorization: str = Header("")):
                 yield json.dumps(event) + "\n"
         except Exception as e:
             print("chat error:", repr(e))
-            yield json.dumps({"type": "reply", "text": "Something went wrong. Please try again."}) + "\n"
+            yield json.dumps({"type": "reply", "text": "Something went wrong. Please try again.", "error": True}) + "\n"
     return StreamingResponse(stream(), media_type="application/x-ndjson")
 
 @api.get("/")
 def home(): return FileResponse("app/static/index.html")
+
+def me(authorization: str = Header("")):
+    try: return core.auth(authorization.removeprefix("Bearer "))
+    except ValueError as e: raise HTTPException(401, str(e))
+
+@api.exception_handler(ValueError)
+def bad_request(_, e): return JSONResponse({"detail": str(e)}, 400)
+
+@api.get("/api/restaurants")
+def restaurants(cuisine: str = "", veg: bool = False, max_price: int | None = None, min_rating: float = 0,
+                max_eta: int | None = None, u=Depends(me)):
+    """Restaurants with at least one dish that is safe for this user and matches the filters."""
+    dishes = core.search(u, cuisine=cuisine, veg_only=veg, max_price=max_price, max_eta=max_eta, limit=10**6)
+    out = {}
+    for d in dishes:
+        r = core.RESTAURANTS[d["restaurant_id"]]
+        if r["rating"] < min_rating: continue
+        row = out.setdefault(r["id"], {"id": r["id"], "name": r["name"], "cuisine": r["cuisine"],
+                                       "rating": r["rating"], "eta_minutes": d["eta_minutes"]})
+        row["eta_minutes"] = min(row["eta_minutes"], d["eta_minutes"])
+    return sorted(out.values(), key=lambda r: -r["rating"])
+
+@api.get("/api/restaurants/{rid}/menu")
+def menu(rid: str, u=Depends(me)): return core.search(u, restaurant_id=rid, max_price=10**6, limit=50)
+
+class Item(BaseModel):
+    dish_id: str; quantity: int = 1
+class Place(BaseModel):
+    confirmation_id: str; confirm_high_value: bool = False
+
+@api.get("/api/cart")
+def get_cart(u=Depends(me)): return core.cart(u)
+
+@api.put("/api/cart")
+def put_cart(i: Item, u=Depends(me)): return core.set_item(u, i.dish_id, i.quantity)
+
+@api.post("/api/orders/preview")
+def preview(u=Depends(me)): return core.preview(u)
+
+@api.post("/api/orders")
+def place(p: Place, u=Depends(me)): return core.place(u, p.confirmation_id, p.confirm_high_value)
+
+@api.get("/api/orders/{oid}")
+def order(oid: str, u=Depends(me)): return core.track(u, oid)
+
+@api.delete("/api/orders/{oid}")
+def cancel(oid: str, u=Depends(me)): return core.cancel(u, oid)
 
 api.mount("/", mcp_app)
